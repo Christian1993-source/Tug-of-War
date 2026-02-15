@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mr. Mercado Tug of War</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand-mini">
+          <span class="brand-title" id="game-title-display">Mr. Mercado Tug of War</span>
+          <span class="brand-subtitle" id="topic-display"></span>
+        </div>
+        <div class="header-actions">
+          <button id="restart-btn" class="btn ghost small" type="button">Restart</button>
+          <button id="teacherAdminBtn" class="btn ghost small" type="button">Teacher Admin</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view is-active tug-view">
+          <div class="quiz-status tug-status">
+            <div class="status-item">
+              <span class="status-label">Question</span>
+              <span id="question-counter" class="status-value">1/15</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Question Timer</span>
+              <span id="question-timer" class="status-value">00:15</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Class Timer</span>
+              <span id="class-timer" class="status-value">45:00</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Win Steps</span>
+              <span id="steps-to-win" class="status-value">5</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Current Group</span>
+              <span id="current-group" class="status-value">1/1 - Group 1</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Blue Group Points</span>
+              <span id="blue-group-points" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Red Group Points</span>
+              <span id="red-group-points" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Match State</span>
+              <span id="match-state" class="status-value">Playing</span>
+            </div>
+          </div>
+
+          <div class="arena-grid">
+            <section class="team-panel team-blue">
+              <h2>Team Blue</h2>
+              <p class="team-topic">Left side</p>
+              <div class="team-feedback" id="feedback-blue">Answer now.</div>
+              <div class="response-time">Response Time: <span id="response-time-blue">--</span></div>
+              <div class="question-shell" id="question-blue"></div>
+              <button id="submit-blue" class="submit-btn blue" type="button">Submit Blue</button>
+              <div class="answer-reveal" id="reveal-blue"></div>
+            </section>
+
+            <section class="center-panel">
+              <div id="arena-group-label" class="arena-group-label">Group A</div>
+              <div class="arena-topbar">
+                <div class="arena-team-block">
+                  <span class="arena-team-name">Team 1</span>
+                  <span id="arena-team1-score" class="arena-team-score">0</span>
+                </div>
+                <div class="arena-clock">
+                  <span class="arena-clock-icon" aria-hidden="true"></span>
+                  <span id="arena-round-timer">00:15</span>
+                </div>
+                <div class="arena-team-block right">
+                  <span class="arena-team-name">Team 2</span>
+                  <span id="arena-team2-score" class="arena-team-score">0</span>
+                </div>
+              </div>
+
+              <div class="tug-stage" id="tug-stage">
+                <svg viewBox="0 0 1000 420" role="img" aria-label="Students pulling a rope">
+                  <defs>
+                    <linearGradient id="jerseyBlue" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#64befd"></stop>
+                      <stop offset="100%" stop-color="#1984d6"></stop>
+                    </linearGradient>
+                    <linearGradient id="jerseyRed" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#ff8e68"></stop>
+                      <stop offset="100%" stop-color="#e4512a"></stop>
+                    </linearGradient>
+                    <linearGradient id="skinTone" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#f8ddc2"></stop>
+                      <stop offset="100%" stop-color="#e8b388"></stop>
+                    </linearGradient>
+                    <linearGradient id="pantsFabric" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#253f70"></stop>
+                      <stop offset="100%" stop-color="#132645"></stop>
+                    </linearGradient>
+                    <linearGradient id="shoeBlue" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#77b8f4"></stop>
+                      <stop offset="100%" stop-color="#2e6ca8"></stop>
+                    </linearGradient>
+                    <linearGradient id="shoeRed" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#ff9f8f"></stop>
+                      <stop offset="100%" stop-color="#c54a43"></stop>
+                    </linearGradient>
+                    <linearGradient id="ropeFiber" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%" stop-color="#2a2f45"></stop>
+                      <stop offset="45%" stop-color="#3f4664"></stop>
+                      <stop offset="55%" stop-color="#555d80"></stop>
+                      <stop offset="100%" stop-color="#2a2f45"></stop>
+                    </linearGradient>
+                    <linearGradient id="arenaSurface" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#fbfdff"></stop>
+                      <stop offset="100%" stop-color="#eff5ff"></stop>
+                    </linearGradient>
+                    <filter id="athleteShadow" x="-40%" y="-40%" width="180%" height="200%">
+                      <feDropShadow dx="0" dy="2.4" stdDeviation="2.2" flood-color="#1b2435" flood-opacity="0.3"></feDropShadow>
+                    </filter>
+                  </defs>
+
+                  <rect class="arena-board" x="20" y="20" width="960" height="380" rx="26"></rect>
+                  <line class="midline" x1="500" y1="56" x2="500" y2="364"></line>
+
+                  <g id="rope-group">
+                    <path class="rope-tail" d="M110 252 C84 278 84 330 102 346"></path>
+                    <path class="rope-shadow" d="M192 253 C302 253 404 253 500 253 C596 253 698 253 808 253"></path>
+                    <path class="rope" d="M192 248 C302 248 404 248 500 248 C596 248 698 248 808 248"></path>
+                    <path class="rope-highlight" d="M192 245 C302 245 404 245 500 245 C596 245 698 245 808 245"></path>
+                    <path class="rope-tail" d="M890 252 C916 278 916 330 898 346"></path>
+                    <path id="marker-blue" class="rope-marker marker-blue" d="M390 248 L380 276 L400 276 Z"></path>
+                    <path id="marker-red" class="rope-marker marker-red" d="M610 248 L600 276 L620 276 Z"></path>
+                  </g>
+
+                  <g id="blue-kids" class="kids">
+                    <g class="athlete blue-athlete" transform="translate(208 272)">
+                      <ellipse class="shadow" cx="0" cy="58" rx="34" ry="9"></ellipse>
+                      <g class="pose">
+                        <path class="leg rear-leg" d="M-22 8 L0 8 L-8 54 L-30 50 Z"></path>
+                        <path class="leg front-leg" d="M2 10 L26 10 L16 56 L-6 54 Z"></path>
+                        <ellipse class="shoe" cx="-22" cy="56" rx="13" ry="5"></ellipse>
+                        <ellipse class="shoe" cx="12" cy="58" rx="13" ry="5"></ellipse>
+                        <path class="torso" d="M-26 -72 Q2 -84 30 -62 L26 -8 Q0 10 -30 -10 Z"></path>
+                        <path class="sweater-zig" d="M-16 -58 L4 -50 L-18 -40 L6 -30 L-16 -20 L8 -10"></path>
+                        <path class="sweater-zig" d="M-4 -62 L16 -54 L-6 -44 L18 -34 L-4 -24 L20 -14"></path>
+                        <path class="arm back-arm" d="M18 -50 Q40 -42 64 -36 L62 -22 Q36 -24 16 -32 Z"></path>
+                        <path class="arm front-arm" d="M14 -42 Q42 -40 76 -38 L74 -24 Q38 -22 10 -24 Z"></path>
+                        <ellipse class="hand rear-hand" cx="63" cy="-30" rx="4.7" ry="4.1"></ellipse>
+                        <ellipse class="hand grip-hand" cx="74" cy="-31" rx="5.4" ry="4.5"></ellipse>
+                        <ellipse class="neck" cx="2" cy="-76" rx="7" ry="7"></ellipse>
+                        <circle class="head" cx="2" cy="-92" r="16"></circle>
+                        <ellipse class="head-glow" cx="-2" cy="-97" rx="7" ry="5"></ellipse>
+                        <circle class="ear" cx="15" cy="-91" r="3"></circle>
+                        <circle class="eye" cx="-2" cy="-94" r="1.3"></circle>
+                        <circle class="eye" cx="5" cy="-94" r="1.2"></circle>
+                        <path class="brow" d="M-5 -98 L1 -99"></path>
+                        <path class="brow" d="M2 -99 L8 -99"></path>
+                        <path class="nose" d="M2 -92 Q4 -90 2 -88"></path>
+                        <path class="mouth" d="M-1 -84 Q2 -82 5 -84"></path>
+                        <path class="cap-top" d="M-14 -104 Q2 -118 20 -106 L18 -98 L-12 -98 Z"></path>
+                        <rect class="cap-band" x="-16" y="-100" width="36" height="6" rx="3"></rect>
+                        <path class="cap-rim" d="M-15 -94 Q2 -88 21 -94 L20 -90 Q2 -84 -14 -90 Z"></path>
+                      </g>
+                    </g>
+
+                    <g class="athlete blue-athlete" transform="translate(328 272)">
+                      <ellipse class="shadow" cx="0" cy="58" rx="34" ry="9"></ellipse>
+                      <g class="pose">
+                        <path class="leg rear-leg" d="M-22 8 L0 8 L-8 54 L-30 50 Z"></path>
+                        <path class="leg front-leg" d="M2 10 L26 10 L16 56 L-6 54 Z"></path>
+                        <ellipse class="shoe" cx="-22" cy="56" rx="13" ry="5"></ellipse>
+                        <ellipse class="shoe" cx="12" cy="58" rx="13" ry="5"></ellipse>
+                        <path class="torso" d="M-26 -72 Q2 -84 30 -62 L26 -8 Q0 10 -30 -10 Z"></path>
+                        <path class="sweater-zig" d="M-16 -58 L4 -50 L-18 -40 L6 -30 L-16 -20 L8 -10"></path>
+                        <path class="sweater-zig" d="M-4 -62 L16 -54 L-6 -44 L18 -34 L-4 -24 L20 -14"></path>
+                        <path class="arm back-arm" d="M18 -50 Q40 -42 64 -36 L62 -22 Q36 -24 16 -32 Z"></path>
+                        <path class="arm front-arm" d="M14 -42 Q42 -40 76 -38 L74 -24 Q38 -22 10 -24 Z"></path>
+                        <ellipse class="hand rear-hand" cx="63" cy="-30" rx="4.7" ry="4.1"></ellipse>
+                        <ellipse class="hand grip-hand" cx="74" cy="-31" rx="5.4" ry="4.5"></ellipse>
+                        <ellipse class="neck" cx="2" cy="-76" rx="7" ry="7"></ellipse>
+                        <circle class="head" cx="2" cy="-92" r="16"></circle>
+                        <ellipse class="head-glow" cx="-2" cy="-97" rx="7" ry="5"></ellipse>
+                        <circle class="ear" cx="15" cy="-91" r="3"></circle>
+                        <circle class="eye" cx="-2" cy="-94" r="1.3"></circle>
+                        <circle class="eye" cx="5" cy="-94" r="1.2"></circle>
+                        <path class="brow" d="M-5 -98 L1 -99"></path>
+                        <path class="brow" d="M2 -99 L8 -99"></path>
+                        <path class="nose" d="M2 -92 Q4 -90 2 -88"></path>
+                        <path class="mouth" d="M-1 -84 Q2 -82 5 -84"></path>
+                        <path class="cap-top" d="M-14 -104 Q2 -118 20 -106 L18 -98 L-12 -98 Z"></path>
+                        <rect class="cap-band" x="-16" y="-100" width="36" height="6" rx="3"></rect>
+                        <path class="cap-rim" d="M-15 -94 Q2 -88 21 -94 L20 -90 Q2 -84 -14 -90 Z"></path>
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="red-kids" class="kids">
+                    <g class="athlete red-athlete" transform="translate(792 272) scale(-1 1)">
+                      <ellipse class="shadow" cx="0" cy="58" rx="34" ry="9"></ellipse>
+                      <g class="pose">
+                        <path class="leg rear-leg" d="M-22 8 L0 8 L-8 54 L-30 50 Z"></path>
+                        <path class="leg front-leg" d="M2 10 L26 10 L16 56 L-6 54 Z"></path>
+                        <ellipse class="shoe" cx="-22" cy="56" rx="13" ry="5"></ellipse>
+                        <ellipse class="shoe" cx="12" cy="58" rx="13" ry="5"></ellipse>
+                        <path class="torso" d="M-26 -72 Q2 -84 30 -62 L26 -8 Q0 10 -30 -10 Z"></path>
+                        <path class="sweater-zig" d="M-16 -58 L4 -50 L-18 -40 L6 -30 L-16 -20 L8 -10"></path>
+                        <path class="sweater-zig" d="M-4 -62 L16 -54 L-6 -44 L18 -34 L-4 -24 L20 -14"></path>
+                        <path class="arm back-arm" d="M18 -50 Q40 -42 64 -36 L62 -22 Q36 -24 16 -32 Z"></path>
+                        <path class="arm front-arm" d="M14 -42 Q42 -40 76 -38 L74 -24 Q38 -22 10 -24 Z"></path>
+                        <ellipse class="hand rear-hand" cx="63" cy="-30" rx="4.7" ry="4.1"></ellipse>
+                        <ellipse class="hand grip-hand" cx="74" cy="-31" rx="5.4" ry="4.5"></ellipse>
+                        <ellipse class="neck" cx="2" cy="-76" rx="7" ry="7"></ellipse>
+                        <circle class="head" cx="2" cy="-92" r="16"></circle>
+                        <ellipse class="head-glow" cx="-2" cy="-97" rx="7" ry="5"></ellipse>
+                        <circle class="ear" cx="15" cy="-91" r="3"></circle>
+                        <circle class="eye" cx="-2" cy="-94" r="1.3"></circle>
+                        <circle class="eye" cx="5" cy="-94" r="1.2"></circle>
+                        <path class="brow" d="M-5 -98 L1 -99"></path>
+                        <path class="brow" d="M2 -99 L8 -99"></path>
+                        <path class="nose" d="M2 -92 Q4 -90 2 -88"></path>
+                        <path class="mouth" d="M-1 -84 Q2 -82 5 -84"></path>
+                        <path class="cap-top" d="M-14 -104 Q2 -118 20 -106 L18 -98 L-12 -98 Z"></path>
+                        <rect class="cap-band" x="-16" y="-100" width="36" height="6" rx="3"></rect>
+                        <path class="cap-rim" d="M-15 -94 Q2 -88 21 -94 L20 -90 Q2 -84 -14 -90 Z"></path>
+                      </g>
+                    </g>
+
+                    <g class="athlete red-athlete" transform="translate(672 272) scale(-1 1)">
+                      <ellipse class="shadow" cx="0" cy="58" rx="34" ry="9"></ellipse>
+                      <g class="pose">
+                        <path class="leg rear-leg" d="M-22 8 L0 8 L-8 54 L-30 50 Z"></path>
+                        <path class="leg front-leg" d="M2 10 L26 10 L16 56 L-6 54 Z"></path>
+                        <ellipse class="shoe" cx="-22" cy="56" rx="13" ry="5"></ellipse>
+                        <ellipse class="shoe" cx="12" cy="58" rx="13" ry="5"></ellipse>
+                        <path class="torso" d="M-26 -72 Q2 -84 30 -62 L26 -8 Q0 10 -30 -10 Z"></path>
+                        <path class="sweater-zig" d="M-16 -58 L4 -50 L-18 -40 L6 -30 L-16 -20 L8 -10"></path>
+                        <path class="sweater-zig" d="M-4 -62 L16 -54 L-6 -44 L18 -34 L-4 -24 L20 -14"></path>
+                        <path class="arm back-arm" d="M18 -50 Q40 -42 64 -36 L62 -22 Q36 -24 16 -32 Z"></path>
+                        <path class="arm front-arm" d="M14 -42 Q42 -40 76 -38 L74 -24 Q38 -22 10 -24 Z"></path>
+                        <ellipse class="hand rear-hand" cx="63" cy="-30" rx="4.7" ry="4.1"></ellipse>
+                        <ellipse class="hand grip-hand" cx="74" cy="-31" rx="5.4" ry="4.5"></ellipse>
+                        <ellipse class="neck" cx="2" cy="-76" rx="7" ry="7"></ellipse>
+                        <circle class="head" cx="2" cy="-92" r="16"></circle>
+                        <ellipse class="head-glow" cx="-2" cy="-97" rx="7" ry="5"></ellipse>
+                        <circle class="ear" cx="15" cy="-91" r="3"></circle>
+                        <circle class="eye" cx="-2" cy="-94" r="1.3"></circle>
+                        <circle class="eye" cx="5" cy="-94" r="1.2"></circle>
+                        <path class="brow" d="M-5 -98 L1 -99"></path>
+                        <path class="brow" d="M2 -99 L8 -99"></path>
+                        <path class="nose" d="M2 -92 Q4 -90 2 -88"></path>
+                        <path class="mouth" d="M-1 -84 Q2 -82 5 -84"></path>
+                        <path class="cap-top" d="M-14 -104 Q2 -118 20 -106 L18 -98 L-12 -98 Z"></path>
+                        <rect class="cap-band" x="-16" y="-100" width="36" height="6" rx="3"></rect>
+                        <path class="cap-rim" d="M-15 -94 Q2 -88 21 -94 L20 -90 Q2 -84 -14 -90 Z"></path>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <div id="arena-fx" class="arena-fx" aria-hidden="true"></div>
+              </div>
+
+              <div id="round-message" class="round-message">The system evaluates only after both teams answer.</div>
+
+              <div class="round-actions">
+                <button id="start-game-btn" class="btn primary" type="button">Start Game</button>
+                <button id="next-round-btn" class="btn primary" type="button" hidden>Next Group</button>
+              </div>
+
+              <section class="student-guide" aria-label="Student Instructions">
+                <h3>Student Instructions</h3>
+                <p>1. Both teams get the same question each round.</p>
+                <p>2. Answer fast and press or tap once.</p>
+                <p>3. You have one chance only. Your answer locks immediately.</p>
+                <p>4. Rope moves after both teams answer.</p>
+                <p>5. First team to reach 5 steps wins the group.</p>
+              </section>
+
+              <div class="series-score">
+                <div id="series-label" class="series-title">Current Group Steps</div>
+                <div class="series-steps">
+                  <div class="series-pill blue">
+                    <span class="pill-team">Team 1 Steps</span>
+                    <span id="series-blue" class="pill-value">0</span>
+                  </div>
+                  <div class="series-pill red">
+                    <span class="pill-team">Team 2 Steps</span>
+                    <span id="series-red" class="pill-value">0</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="team-panel team-red">
+              <h2>Team Red</h2>
+              <p class="team-topic">Right side</p>
+              <div class="team-feedback" id="feedback-red">Answer now.</div>
+              <div class="response-time">Response Time: <span id="response-time-red">--</span></div>
+              <div class="question-shell" id="question-red"></div>
+              <button id="submit-red" class="submit-btn red" type="button">Submit Red</button>
+              <div class="answer-reveal" id="reveal-red"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="admin-overlay" class="admin-overlay" hidden>
+      <div class="admin-modal">
+        <div class="admin-modal-top">
+          <h2>Teacher Admin</h2>
+          <button id="close-admin-btn" class="btn ghost small" type="button">Back to Game</button>
+        </div>
+
+        <div class="admin-tab-bar">
+          <button class="tab-btn active" data-tab="preset" type="button">Game Preset</button>
+          <button class="tab-btn" data-tab="data" type="button">Import/Export</button>
+        </div>
+
+        <section class="admin-tab active" data-tab-panel="preset">
+          <div class="inline-controls admin-top-grid">
+            <label class="field-label">Game name
+              <input id="cfg-game-name" type="text" placeholder="Mr. Mercado Tug of War" />
+            </label>
+            <label class="field-label">Total class time (min)
+              <input id="cfg-class-time" type="number" min="1" step="1" />
+            </label>
+            <label class="field-label">Planned groups
+              <input id="cfg-group-count" type="number" min="1" step="1" />
+            </label>
+            <label class="field-label">Default questions/group
+              <input id="cfg-question-count" type="number" min="1" step="1" />
+            </label>
+            <label class="field-label">Default question time (sec)
+              <input id="cfg-question-time" type="number" min="30" step="1" />
+            </label>
+            <label class="field-label">Default win steps
+              <input id="cfg-win-steps" type="number" min="1" step="1" />
+            </label>
+          </div>
+
+          <input id="cfg-topic" type="hidden" />
+          <input id="cfg-class-group" type="hidden" />
+
+          <h3 id="create-groups-title">Create Groups</h3>
+          <div class="group-manager">
+            <div id="cfg-group-progress" class="group-counter">Created 0 / 0 groups</div>
+            <button id="cfg-add-group-btn" class="btn ghost" type="button">Create Group</button>
+            <button id="cfg-remove-group-btn" class="btn ghost" type="button">Delete Selected Group</button>
+          </div>
+          <div class="group-editor-grid">
+            <label class="field-label">Group
+              <select id="cfg-edit-group-select"></select>
+            </label>
+            <label class="field-label group-name-field">Group name
+              <input id="cfg-edit-group-name" type="text" placeholder="Group A" />
+            </label>
+            <label class="field-label">Questions
+              <input id="cfg-group-question-count" type="number" min="1" step="1" />
+            </label>
+            <label class="field-label">Time per question (sec)
+              <input id="cfg-group-question-time" type="number" min="30" step="1" />
+            </label>
+            <label class="field-label">Win steps
+              <input id="cfg-group-win-steps" type="number" min="1" step="1" />
+            </label>
+          </div>
+
+          <h3>Questions For Selected Group</h3>
+          <p class="admin-hint">
+            MCQ: mark the correct option with <strong>*</strong>. Fill/Math: use <strong>Answer:</strong>. Numeric can include
+            <strong>Tolerance:</strong>. Separate blocks with a blank line.
+          </p>
+          <textarea
+            id="cfg-questions"
+            placeholder="Question...\nA) option\nB) correct option*\nC) option\nD) option\n\nQuestion with ____\nAnswer: word"
+          ></textarea>
+
+          <div class="inline-controls">
+            <button id="apply-config-btn" class="btn primary" type="button">Save / Apply</button>
+          </div>
+
+          <div id="admin-save-msg" class="parse-result">Create groups, configure each one, and click Save / Apply.</div>
+        </section>
+
+        <section class="admin-tab" data-tab-panel="data">
+          <div class="inline-controls">
+            <button id="export-json-btn" class="btn primary" type="button">Export JSON</button>
+            <button id="import-json-btn" class="btn ghost" type="button">Import JSON</button>
+            <input id="import-json-file" class="hidden-input" type="file" accept="application/json" />
+          </div>
+          <div id="admin-import-msg" class="import-result">Ready.</div>
+        </section>
+      </div>
+    </div>
+
+    <canvas id="fireworks-canvas" class="fireworks-canvas" hidden></canvas>
+
+    <script src="app.js"></script>
+  </body>
+</html>
